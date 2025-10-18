@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="form-wrap">
+    <h1>Crear nuevo post</h1>
+    <form method="post" class="post-form">
+      <div class="field">
+        <label for="title">Título</label>
+        <input id="title" name="title" required autocomplete="off" placeholder="Escribe un título llamativo">
+      </div>
+
+      <div class="field subtitle-field hidden">
+        <label for="subtitle">Subtítulo <small>(opcional)</small></label>
+        <input id="subtitle" name="subtitle" placeholder="Subtítulo breve" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="content">Contenido</label>
+        <textarea id="content" name="content" rows="6" placeholder="Escribe el cuerpo del post"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="/" class="btn btn-muted">Cancelar</a>
+      </div>
+    </form>
+    <p class="hint">Haz clic en el campo <strong>Título</strong> para revelar el subtítulo.</p>
+  </section>
+{% endblock %}

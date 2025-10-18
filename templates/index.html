@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="hero">
+    <h1 class="hero-title">Últimos posts</h1>
+    <p class="hero-lead">Posts recientes del demo—clic en "Crear" para añadir uno nuevo.</p>
+  </section>
+
+  <section class="posts-grid">
+    {% for p in posts %}
+    <article class="post-card" tabindex="0">
+      <h2 class="post-title">{{ p.title }}</h2>
+      {% if p.subtitle %}<h3 class="post-subtitle">{{ p.subtitle }}</h3>{% endif %}
+      <p class="post-content">{{ p.content }}</p>
+    </article>
+    {% else %}
+    <p>No hay posts aún.</p>
+    {% endfor %}
+  </section>
+
+  <div class="fab"><a href="/create">+</a></div>
+{% endblock %}
